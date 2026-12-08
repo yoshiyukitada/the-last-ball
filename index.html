@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <title>THE LAST BALL</title>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: white;
+      touch-action: none;
+    }
+
+    canvas {
+      display: block;
+    }
+
+    #tiltButton {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      z-index: 10;
+      padding: 12px 18px;
+      background: #111;
+      color: white;
+      border: none;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+  </style>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js"></script>
+</head>
+
+<body>
+  <button id="tiltButton" onclick="enableTilt()">
+    ENABLE TILT
+  </button>
+
+  <script src="sketch.js"></script>
+</body>
+</html>
