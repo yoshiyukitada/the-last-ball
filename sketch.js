@@ -100,11 +100,17 @@ function draw() {
 
 // 球の移動
 function moveBall() {
-  ball.vx += gravityX * 0.22;
-  ball.vy += gravityY * 0.22;
+  // 傾きに対する反応を強くする
+  ball.vx += gravityX * 0.65;
+  ball.vy += gravityY * 0.65;
 
-  ball.vx *= 0.985;
-  ball.vy *= 0.985;
+  // 摩擦
+  ball.vx *= 0.992;
+  ball.vy *= 0.992;
+
+  // 最高速度を制限
+  ball.vx = constrain(ball.vx, -12, 12);
+  ball.vy = constrain(ball.vy, -12, 12);
 
   ball.x += ball.vx;
   ball.y += ball.vy;
@@ -112,8 +118,24 @@ function moveBall() {
   // 画面端で反射
   if (ball.x < ball.radius) {
     ball.x = ball.radius;
-    ball.vx = abs(ball.vx) * 0.55;
+    ball.vx = abs(ball.vx) * 0.6;
   }
+
+  if (ball.x > width - ball.radius) {
+    ball.x = width - ball.radius;
+    ball.vx = -abs(ball.vx) * 0.6;
+  }
+
+  if (ball.y < ball.radius) {
+    ball.y = ball.radius;
+    ball.vy = abs(ball.vy) * 0.6;
+  }
+
+  if (ball.y > height - ball.radius) {
+    ball.y = height - ball.radius;
+    ball.vy = -abs(ball.vy) * 0.6;
+  }
+}
 
   if (ball.x > width - ball.radius) {
     ball.x = width - ball.radius;
@@ -266,8 +288,10 @@ function enableTilt() {
 }
 
 function handleOrientation(event) {
-  gravityX = constrain(event.gamma / 35, -1, 1);
-  gravityY = constrain(event.beta / 35, -1, 1);
+  if (event.gamma === null || event.beta === null) return;
+
+  gravityX = constrain(event.gamma / 25, -1, 1);
+  gravityY = constrain(event.beta / 25, -1, 1);
 }
 
 // PC用マウス操作
